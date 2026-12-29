@@ -1,0 +1,9 @@
+.git
+.ai
+.env
+.env.*
+.test-build
+BRIEF.md
+dist
+fixtures
+node_modules
