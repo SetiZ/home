@@ -1,7 +1,5 @@
 import type { Container } from "./types.js";
-
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === "object" && value !== null && !Array.isArray(value);
+import { isRecord } from "./util.js";
 
 const firstString = (...values: unknown[]): string | null => {
   for (const value of values) {
