@@ -1,0 +1,25 @@
+{
+  "name": "home",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Read-only status dashboard for the rocinante host",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && esbuild src/server.ts --bundle --platform=node --format=esm --target=node22 --outfile=dist/server.js",
+    "start": "node dist/server.js",
+    "test": "esbuild test/*.test.ts --bundle --platform=node --format=esm --target=node22 --outdir=.test-build --log-level=warning && node --test \".test-build/*.test.js\""
+  },
+  "dependencies": {
+    "@hono/node-server": "2.2.0",
+    "hono": "5.0.6"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3"
+  }
+}
