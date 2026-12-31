@@ -3,7 +3,7 @@
   "data": [
     {
       "id": "3f1c9a2b7d10",
-      "name": "jellyfin",
+      "names": ["/jellyfin"],
       "image": "jellyfin/jellyfin:10.10.3",
       "state": "running",
       "status": "Up 3 days",
@@ -11,7 +11,7 @@
     },
     {
       "id": "8b2e44c01f77",
-      "name": "paperless-ngx",
+      "names": ["/paperless-ngx"],
       "image": "ghcr.io/paperless-ngx/paperless-ngx:2.14.7",
       "state": "exited",
       "status": "Exited (0) 2 days ago",
@@ -19,7 +19,7 @@
     },
     {
       "id": "c97d0e5a3b19",
-      "name": "uptime-kuma",
+      "names": ["/uptime-kuma"],
       "image": "louislam/uptime-kuma:1",
       "state": "restarting",
       "status": "Restarting (1) 5 seconds ago",
@@ -27,7 +27,7 @@
     },
     {
       "id": "51ab7f9e0c28",
-      "name": "arcane",
+      "names": ["/arcane"],
       "image": "ghcr.io/getarcaneapp/arcane:latest",
       "state": "running",
       "status": "Up 12 days (healthy)",

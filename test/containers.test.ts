@@ -38,6 +38,16 @@ test("accepts Docker-style capitalised keys", () => {
   );
 });
 
+test("takes the name from names[] with the leading slash removed", () => {
+  assert.equal(normalizeContainer({ names: ["/jean"], state: "running" }).name, "jean");
+  assert.equal(normalizeContainer({ names: ["/a", "/b"] }).name, "a");
+});
+
+test("name and Name win over names[]", () => {
+  assert.equal(normalizeContainer({ name: "direct", names: ["/other"] }).name, "direct");
+  assert.equal(normalizeContainer({ Name: "docker", names: ["/other"] }).name, "docker");
+});
+
 test("reads state from free-text status when state is absent", () => {
   assert.equal(normalizeContainer({ name: "a", status: "Up 2 hours" }).state, "running");
   assert.equal(normalizeContainer({ name: "b", status: "Exited (137) 1 hour ago" }).state, "exited");

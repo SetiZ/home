@@ -15,12 +15,19 @@ const normalizeState = (value: string | null): string => {
   return word === "up" ? "running" : word;
 };
 
+// Arcane list items carry names as ["/jean"], with a Docker-style leading slash.
+const nameOf = (item: Record<string, unknown>): string | null => {
+  const names = Array.isArray(item.names) ? item.names : [];
+  const fromNames = firstString(...names)?.replace(/^\//, "") ?? "";
+  return firstString(item.name, item.Name) ?? (fromNames || null);
+};
+
 export function normalizeContainer(raw: unknown): Container {
   const item = isRecord(raw) ? raw : {};
   const labels = isRecord(item.labels) ? item.labels : isRecord(item.Labels) ? item.Labels : {};
 
   return {
-    name: firstString(item.name, item.Name) ?? "unknown",
+    name: nameOf(item) ?? "unknown",
     state: normalizeState(firstString(item.state, item.State, item.status)),
     image: firstString(item.image, item.Image) ?? "",
     project: firstString(labels["com.docker.compose.project"]),
