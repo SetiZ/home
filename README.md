@@ -44,8 +44,16 @@ docker run --rm -p 8080:8080 -e ARCANE_KEY=x home:dev
 For real host stats, also mount the host root read-only: `-v /:/host:ro`.
 The image runs as the non-root user `app` (uid 10001) and listens on port 8080.
 
-The operator writes `compose.yaml`, which attaches the container to the external `proxy` network.
-This repository does not contain `compose.yaml`.
+`compose.yaml` attaches the container to the external `proxy` network and mounts the host root read-only.
+Create the network once, then start the app:
+
+```sh
+docker network create proxy
+cp .env_example .env          # set ARCANE_KEY, then: chmod 600 .env
+docker compose up -d --build
+```
+
+The app listens on `127.0.0.1:8088` on the host. Inside the proxy network it is `http://home:8080`.
 
 ## HTTP
 
