@@ -1,0 +1,41 @@
+name: home
+
+services:
+  home:
+    build:
+      context: .
+    image: home:local
+    container_name: home
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8088:8080"        # host-only, for curl checks; NPM uses http://home:8080
+    environment:
+      ARCANE_URL: "http://arcane:3552"
+      JEAN_URL: "http://jean:3456"
+      HOST_ROOT: "/host"
+    env_file:
+      - .env                          # ARCANE_KEY=... (chmod 600, never in compose)
+    volumes:
+      - /:/host:ro                    # read-only: /host/proc/{meminfo,loadavg} + disk
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 128m
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true
