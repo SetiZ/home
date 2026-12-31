@@ -6,8 +6,6 @@ Auth is handled by the reverse proxy in front of the app, not by this app.
 
 ## Environment variables
 
-Copy `.env_example` to `.env` to start from these values. Never commit `.env`.
-
 | Name | Default | Notes |
 |---|---|---|
 | `PORT` | `8080` | Listen port. |
