@@ -4,6 +4,7 @@ const STALE_MS = 90_000;
 const ALERT_DISK_PCT = 85;
 const ALERT_LOW_MEM_RATIO = 0.1;
 const MAX_EXITED_NAMES = 3;
+const MAX_CRON_NAMES = 3;
 
 const URLS = {
   arcane: "https://arcane.setiz.dev",
@@ -30,6 +31,23 @@ const formatAge = (ms) => {
   return `${Math.floor(seconds / 3600)}h`;
 };
 
+const money = (value) => `$${value.toFixed(2)}`;
+
+const compactTokens = (n) => {
+  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`;
+  if (n >= 1_000) return `${Math.round(n / 1_000)}k`;
+  return String(n);
+};
+
+const relativeAgo = (ms) => {
+  const minutes = Math.floor(ms / 60_000);
+  if (minutes < 1) return "just now";
+  if (minutes < 60) return `${minutes}m ago`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours}h ago`;
+  return `${Math.floor(hours / 24)}d ago`;
+};
+
 const computeAlerts = (s) => {
   const alerts = [];
   if (!s.jean.up) alerts.push("Jean is down");
@@ -42,6 +60,18 @@ const computeAlerts = (s) => {
   }
   const exited = s.containers.filter((c) => c.state === "exited").map((c) => c.name);
   if (exited.length > 0) alerts.push(`Exited: ${exited.slice(0, MAX_EXITED_NAMES).join(", ")}`);
+
+  const h = s.hermes;
+  if (h !== null) {
+    if (!h.up) alerts.push("Hermes unreachable");
+    else if (!s.sources.hermes) alerts.push("Hermes token rejected");
+    if (h.cron !== null && h.cron.failing > 0) {
+      // Failing jobs sort first in cron.items, so the first `failing` entries are the failing ones.
+      const names = h.cron.items.slice(0, Math.min(MAX_CRON_NAMES, h.cron.failing)).map((j) => j.name);
+      alerts.push(`Cron failing: ${names.join(", ")}`);
+    }
+    if (h.pending !== null && h.pending > 0) alerts.push(`${h.pending} approvals waiting`);
+  }
   return alerts;
 };
 
@@ -137,6 +167,81 @@ const renderContainers = (s) => {
   list.replaceChildren(...sorted.map(containerRow));
 };
 
+const recentRow = (r) => {
+  const item = document.createElement("li");
+  const title = document.createElement("span");
+  title.className = "recent-title";
+  title.textContent = r.title;
+  const when = document.createElement("span");
+  when.className = "recent-time";
+  when.textContent = relativeAgo(Date.now() - r.last_active);
+  if (r.is_active) {
+    const dot = document.createElement("span");
+    dot.className = "dot ok small";
+    dot.setAttribute("aria-label", "active");
+    item.append(dot);
+  }
+  item.append(title, when);
+  return item;
+};
+
+const renderAgents = (s) => {
+  const h = s.hermes;
+  const pill = $("hermes-pill");
+  pill.className = h === null ? "pill" : h.up ? "pill up" : "pill down";
+  pill.textContent = h === null ? "Not configured" : h.up ? "Up" : "Down";
+
+  const message = $("hermes-msg");
+  let text = "";
+  if (h !== null && !h.up) text = "Hermes unreachable";
+  else if (h !== null && !s.sources.hermes) text = "Hermes up — token rejected";
+  message.textContent = text;
+  message.hidden = text === "";
+
+  const showBody = h !== null && h.up && s.sources.hermes;
+  $("hermes-body").hidden = !showBody;
+  if (!showBody) return;
+
+  const { sessions, cron, pending } = h;
+  $("hermes-sessions").textContent = sessions
+    ? `${sessions.active} active · ${sessions.last24h} in 24 h`
+    : "Sessions: —";
+  $("hermes-cron").textContent = cron ? `Cron: ${cron.total} jobs · ${cron.failing} failing` : "Cron: —";
+  $("hermes-cron").classList.toggle("bad", cron !== null && cron.failing > 0);
+  $("hermes-pending").textContent = pending === null ? "Approvals: —" : `Approvals: ${pending}`;
+  $("hermes-pending").classList.toggle("warn-text", pending !== null && pending > 0);
+  $("hermes-recent").replaceChildren(...(sessions ? sessions.recent.map(recentRow) : []));
+};
+
+const modelRow = (m) => {
+  const item = document.createElement("li");
+  const name = document.createElement("span");
+  name.className = "model-name";
+  name.textContent = m.model;
+  const cost = document.createElement("span");
+  cost.className = "model-cost";
+  cost.textContent = money(m.estimated_cost);
+  item.append(name, cost);
+  return item;
+};
+
+const renderUsage = (s) => {
+  const u = s.hermes === null ? null : s.hermes.usage;
+  $("usage-card").hidden = u === null;
+  if (u === null) return;
+
+  $("usage-cost").textContent = `${money(u.cost_estimated)} est.`;
+  $("usage-actual").hidden = u.cost_actual <= 0;
+  $("usage-actual").textContent = `${money(u.cost_actual)} actual`;
+  $("usage-tokens").textContent =
+    `${u.api_calls} calls · ${compactTokens(u.tokens_in)} in / ${compactTokens(u.tokens_out)} out · ${compactTokens(u.cache_read)} cached`;
+  const empty = u.cost_estimated === 0 && u.api_calls === 0 && u.tokens_in === 0 && u.tokens_out === 0;
+  $("usage-note").hidden = !empty;
+  $("usage-today").hidden = u.today === null;
+  if (u.today !== null) $("usage-today").textContent = `Today: ${money(u.today.cost_estimated)} est.`;
+  $("usage-models").replaceChildren(...u.by_model.map(modelRow));
+};
+
 const renderAlerts = (messages, calm = false) => {
   const items = messages.map((text) => {
     const item = document.createElement("li");
@@ -155,6 +260,8 @@ const render = () => {
   }
   renderHost(status);
   renderCoding(status);
+  renderAgents(status);
+  renderUsage(status);
   renderContainers(status);
   const alerts = computeAlerts(status);
   renderAlerts(alerts.length > 0 ? alerts : ["Nothing needs you"], alerts.length === 0);

@@ -62,6 +62,31 @@
         <a id="open-btn" class="btn" href="https://arcane.setiz.dev" target="_blank" rel="noopener">Open Arcane</a>
       </section>
 
+      <section class="card" id="agents-card" aria-labelledby="agents-title">
+        <div class="card-head">
+          <h2 id="agents-title">Agents</h2>
+          <span id="hermes-pill" class="pill">—</span>
+        </div>
+        <p id="hermes-msg" class="bad" hidden></p>
+        <div id="hermes-body" hidden>
+          <p id="hermes-sessions" class="stat">—</p>
+          <p id="hermes-cron" class="stat">—</p>
+          <p id="hermes-pending" class="stat">—</p>
+          <ul id="hermes-recent" class="recent"></ul>
+        </div>
+        <a id="hermes-btn" class="btn" href="https://hermes.setiz.dev" target="_blank" rel="noopener">Open Hermes</a>
+      </section>
+
+      <section id="usage-card" class="card" aria-labelledby="usage-title" hidden>
+        <h2 id="usage-title">AI usage · 7 days</h2>
+        <p id="usage-cost" class="big">—</p>
+        <p id="usage-actual" class="muted" hidden></p>
+        <p id="usage-tokens" class="muted">—</p>
+        <p id="usage-note" class="muted" hidden>No usage recorded in 7 days.</p>
+        <p id="usage-today" class="muted" hidden></p>
+        <ul id="usage-models" class="recent"></ul>
+      </section>
+
       <section class="card" aria-labelledby="containers-title">
         <h2 id="containers-title">Containers</h2>
         <ul id="containers" class="containers"></ul>
