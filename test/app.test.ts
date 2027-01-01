@@ -69,5 +69,5 @@ test("status degrades to HTTP 200 when Arcane has no key and Jean is unreachable
   const res = await degraded.request("/api/status");
   assert.equal(res.status, 200);
   const body = (await res.json()) as { sources: unknown };
-  assert.deepEqual(body.sources, { arcane: false, jean: false });
+  assert.deepEqual(body.sources, { arcane: false, jean: false, hermes: false });
 });

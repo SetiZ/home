@@ -1,5 +1,5 @@
 import type { Hermes, HermesCronItem, HermesModelUsage, HermesSession } from "./types.js";
-import { isRecord } from "./util.js";
+import { getJson, isRecord, type FetchLike } from "./util.js";
 
 const DAY_MS = 86_400_000;
 const OK_CRON_STATUSES = new Set(["ok", "success", "running"]);
@@ -65,6 +65,46 @@ export function mapCron(body: unknown): Hermes["cron"] {
 export function mapPending(body: unknown): number | null {
   if (!isRecord(body) || !Array.isArray(body.items)) return null;
   return body.items.length;
+}
+
+export type HermesSnapshot = { hermes: Hermes; authenticated: boolean };
+
+export type FetchHermesOptions = {
+  url: string;
+  token: string;
+  fetch: FetchLike;
+  timeoutMs: number;
+  now: number;
+};
+
+// Never rejects. A failed call gives null for its list; authenticated says whether any call got a body.
+export async function fetchHermes(options: FetchHermesOptions): Promise<HermesSnapshot> {
+  const { url, token, fetch: fetchFn, timeoutMs, now } = options;
+  const headers = { Authorization: `Bearer ${token}` };
+  const authed = (path: string): Promise<unknown> =>
+    getJson(fetchFn, `${url}${path}`, timeoutMs, headers).catch(() => null);
+
+  const [up, sessions, cron, pending, usage] = await Promise.all([
+    getJson(fetchFn, `${url}/api/status`, timeoutMs).then(
+      (body) => isRecord(body) && body.gateway_running === true,
+      () => false,
+    ),
+    authed("/api/sessions?limit=100"),
+    authed("/api/cron/jobs"),
+    authed("/api/memory/pending"),
+    authed("/api/analytics/usage?days=7"),
+  ]);
+
+  return {
+    hermes: {
+      up,
+      sessions: mapSessions(sessions, now),
+      cron: mapCron(cron),
+      pending: mapPending(pending),
+      usage: mapUsage(usage, now),
+    },
+    authenticated: [sessions, cron, pending, usage].some((body) => body !== null),
+  };
 }
 
 export function mapUsage(body: unknown, now: number): Hermes["usage"] {

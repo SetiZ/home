@@ -60,7 +60,7 @@ test("happy path maps Arcane and Jean into the status shape", async () => {
   assert.equal(status.containers.length, 4);
   assert.equal(status.containers[1]?.name, "paperless-ngx");
   assert.deepEqual(status.jean, { up: true });
-  assert.deepEqual(status.sources, { arcane: true, jean: true });
+  assert.deepEqual(status.sources, { arcane: true, jean: true, hermes: false });
 });
 
 test("without ARCANE_KEY Arcane is not called and sources.arcane is false", async () => {
@@ -71,7 +71,7 @@ test("without ARCANE_KEY Arcane is not called and sources.arcane is false", asyn
   }).get();
 
   assert.equal(calls.some((c) => c.url.startsWith("http://arcane.test")), false);
-  assert.deepEqual(status.sources, { arcane: false, jean: true });
+  assert.deepEqual(status.sources, { arcane: false, jean: true, hermes: false });
   assert.deepEqual(status.counts, { running: null, stopped: null, total: null });
   assert.deepEqual(status.containers, []);
   assert.equal(status.host.ncpu, null);
@@ -83,7 +83,7 @@ test("unreachable Arcane yields nulls and sources.arcane false without throwing"
   );
   const status = await createStatusService({ config: config(), fetch: fetchFn }).get();
 
-  assert.deepEqual(status.sources, { arcane: false, jean: true });
+  assert.deepEqual(status.sources, { arcane: false, jean: true, hermes: false });
   assert.deepEqual(status.counts, { running: null, stopped: null, total: null });
   assert.deepEqual(status.containers, []);
 });
@@ -119,7 +119,7 @@ test("Jean reached but returning 503 is down, not unknown", async () => {
   const status = await createStatusService({ config: config(), fetch: fetchFn }).get();
 
   assert.deepEqual(status.jean, { up: false });
-  assert.deepEqual(status.sources, { arcane: true, jean: true });
+  assert.deepEqual(status.sources, { arcane: true, jean: true, hermes: false });
 });
 
 test("unreachable Jean is unknown: up false and sources.jean false", async () => {
@@ -146,7 +146,7 @@ test("a hanging upstream is cut off by the timeout", async () => {
   }).get();
 
   assert.ok(Date.now() - started < 1000);
-  assert.deepEqual(status.sources, { arcane: false, jean: false });
+  assert.deepEqual(status.sources, { arcane: false, jean: false, hermes: false });
 });
 
 test("the status is cached for 10 seconds", async () => {

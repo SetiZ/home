@@ -1,6 +1,7 @@
 import { fetchArcane } from "./arcane.js";
 import type { Config } from "./config.js";
 import { readHostStats } from "./host.js";
+import { fetchHermes } from "./hermes.js";
 import { checkJean } from "./jean.js";
 import type { Status } from "./types.js";
 import type { FetchLike } from "./util.js";
@@ -23,9 +24,18 @@ export function createStatusService(options: StatusServiceOptions) {
 
   // Never rejects: each upstream helper catches its own failures.
   const build = async (): Promise<Status> => {
-    const [arcane, jean] = await Promise.all([
+    const [arcane, jean, hermes] = await Promise.all([
       fetchArcane({ url: config.arcaneUrl, key: config.arcaneKey, fetch: fetchFn, timeoutMs }),
       checkJean(config.jeanUrl, fetchFn, timeoutMs),
+      config.hermesToken === null
+        ? null
+        : fetchHermes({
+            url: config.hermesUrl,
+            token: config.hermesToken,
+            fetch: fetchFn,
+            timeoutMs,
+            now: now(),
+          }),
     ]);
 
     const containers = arcane.containers ?? [];
@@ -46,9 +56,11 @@ export function createStatusService(options: StatusServiceOptions) {
       counts,
       containers,
       jean: { up: jean.up },
+      hermes: hermes?.hermes ?? null,
       sources: {
         arcane: arcane.containers !== null || arcane.info !== null,
         jean: jean.reached,
+        hermes: hermes?.authenticated ?? false,
       },
     };
   };

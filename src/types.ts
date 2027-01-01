@@ -53,5 +53,6 @@ export type Status = {
   counts: { running: number | null; stopped: number | null; total: number | null };
   containers: Container[];
   jean: { up: boolean };
-  sources: { arcane: boolean; jean: boolean };
+  hermes: Hermes | null;
+  sources: { arcane: boolean; jean: boolean; hermes: boolean };
 };
