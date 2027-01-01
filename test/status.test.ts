@@ -17,6 +17,8 @@ const config = (overrides: Partial<Config> = {}): Config => ({
   arcaneUrl: "http://arcane.test",
   arcaneKey: KEY,
   jeanUrl: "http://jean.test",
+  hermesUrl: "http://hermes.test:9120",
+  hermesToken: null,
   hostRoot: join(tmpdir(), "home-test-no-such-host-root"),
   mock: false,
   ...overrides,
