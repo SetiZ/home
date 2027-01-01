@@ -12,6 +12,8 @@ Auth is handled by the reverse proxy in front of the app, not by this app.
 | `ARCANE_URL` | `http://arcane:3552` | No trailing slash. |
 | `ARCANE_KEY` | *(unset)* | When unset or empty, Arcane counts as unavailable (`sources.arcane=false`). Never logged or returned. |
 | `JEAN_URL` | `http://jean:3456` | No trailing slash. |
+| `HERMES_URL` | `http://hermes:9120` | No trailing slash. v2. |
+| `HERMES_TOKEN` | *(unset)* | Bearer token for Hermes. When unset or empty, Hermes is not called and `hermes` is `null`. Never logged or returned. v2. |
 | `HOST_ROOT` | `/host` | Read-only bind mount of the host `/`. Used for `/proc/meminfo`, `/proc/loadavg`, and disk stats. |
 | `MOCK` | *(unset)* | `1` serves `fixtures/status.json` from `/api/status`. For UI development only. |
 
@@ -55,6 +57,19 @@ This repository does not contain `compose.yaml`.
 | other paths | `404 {"error":"not_found"}` |
 
 `/api/*` and `/healthz` send `Cache-Control: no-store`.
+
+## v2: Hermes agents and AI usage
+
+Read-only. The dashboard calls Hermes on the `proxy` network and shows:
+
+- **Agents**: Hermes up or down, active and recent sessions, cron jobs with failing count, and pending approvals.
+- **AI usage · 7 days**: estimated and actual cost, tokens, cached tokens, today's estimated cost, and the top 3 models by cost.
+- **Alerts**: Hermes unreachable or token rejected, cron failing (up to 3 names), and approvals waiting.
+
+Field mapping for Hermes lives only in `src/hermes.ts`.
+Calls: `GET /api/status` (no auth) for `hermes.up`, then four bearer-authenticated calls for sessions, cron, pending approvals, and 7-day usage.
+Each call has a 2.5 s timeout. A `401` or `403` gives `sources.hermes: false` with the lists set to `null`.
+"Today" uses the container's local date. Set `TZ` if you need a different day boundary.
 
 ## Notes
 
