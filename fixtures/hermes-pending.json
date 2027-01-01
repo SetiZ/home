@@ -1,0 +1,21 @@
+{
+  "write_approval": true,
+  "items": [
+    {
+      "id": "mem-001",
+      "origin": "session s-active-01",
+      "target": "MEMORY.md",
+      "action": "append",
+      "created_at": "2026-12-29T15:40:00Z",
+      "summary": "Remember: nginx upstream is jean:3456"
+    },
+    {
+      "id": "mem-002",
+      "origin": "cron jobs-ok",
+      "target": "USER.md",
+      "action": "replace",
+      "created_at": "2026-12-29T16:00:00Z",
+      "summary": "Update timezone to Europe/Paris"
+    }
+  ]
+}

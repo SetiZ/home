@@ -1,0 +1,80 @@
+[
+  {
+    "id": "job-backup",
+    "name": "nightly-backup",
+    "schedule": "0 2 * * *",
+    "schedule_display": "Every day 02:00",
+    "enabled": true,
+    "state": "scheduled",
+    "last_run_at": "2026-12-29T02:00:03Z",
+    "next_run_at": "2026-12-30T02:00:00Z",
+    "last_status": "error",
+    "last_error": "restic: repository is locked",
+    "last_delivery_error": null
+  },
+  {
+    "id": "job-digest",
+    "name": "disabled-digest",
+    "schedule": "0 8 * * 1",
+    "schedule_display": "Mondays 08:00",
+    "enabled": false,
+    "state": "paused",
+    "last_run_at": "2026-12-22T08:00:01Z",
+    "next_run_at": null,
+    "last_status": "error",
+    "last_error": "provider timeout",
+    "last_delivery_error": null
+  },
+  {
+    "id": "job-ok",
+    "name": "jobs-ok",
+    "schedule": "*/30 * * * *",
+    "schedule_display": "Every 30 min",
+    "enabled": true,
+    "state": "scheduled",
+    "last_run_at": "2026-12-29T16:00:00Z",
+    "next_run_at": "2026-12-29T16:30:00Z",
+    "last_status": "ok",
+    "last_error": null,
+    "last_delivery_error": null
+  },
+  {
+    "id": "job-sync",
+    "name": "sync-notes",
+    "schedule": "0 * * * *",
+    "schedule_display": "Every hour",
+    "enabled": true,
+    "state": "scheduled",
+    "last_run_at": "2026-12-29T16:00:00Z",
+    "next_run_at": "2026-12-29T17:00:00Z",
+    "last_status": "ok",
+    "last_error": "timeout after 30s",
+    "last_delivery_error": null
+  },
+  {
+    "id": "job-feed",
+    "name": "feed-refresh",
+    "schedule": "*/5 * * * *",
+    "schedule_display": "Every 5 min",
+    "enabled": true,
+    "state": "running",
+    "last_run_at": "2026-12-29T16:15:00Z",
+    "next_run_at": "2026-12-29T16:20:00Z",
+    "last_status": "running",
+    "last_error": null,
+    "last_delivery_error": null
+  },
+  {
+    "id": "job-report",
+    "name": "weekly-report",
+    "schedule": "0 9 * * 1",
+    "schedule_display": "Mondays 09:00",
+    "enabled": true,
+    "state": "scheduled",
+    "last_run_at": "2026-12-28T09:00:02Z",
+    "next_run_at": "2027-01-04T09:00:00Z",
+    "last_status": "success",
+    "last_error": null,
+    "last_delivery_error": "smtp 550 mailbox unavailable"
+  }
+]

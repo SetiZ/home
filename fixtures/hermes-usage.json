@@ -1,0 +1,32 @@
+{
+  "totals": {
+    "total_input": 1200000,
+    "total_output": 345000,
+    "total_cache_read": 2100000,
+    "total_reasoning": 4000,
+    "total_estimated_cost": 12.3456,
+    "total_actual_cost": 4.2,
+    "total_sessions": 23,
+    "total_api_calls": 412
+  },
+  "daily": [
+    { "day": "2026-12-23", "input_tokens": 120000, "output_tokens": 30000, "cache_read_tokens": 200000, "reasoning_tokens": 0, "estimated_cost": 1.1, "actual_cost": 0, "sessions": 3, "api_calls": 40 },
+    { "day": "2026-12-24", "input_tokens": 90000, "output_tokens": 22000, "cache_read_tokens": 150000, "reasoning_tokens": 0, "estimated_cost": 0.8, "actual_cost": 0, "sessions": 2, "api_calls": 30 },
+    { "day": "2026-12-25", "input_tokens": 0, "output_tokens": 0, "cache_read_tokens": 0, "reasoning_tokens": 0, "estimated_cost": 0, "actual_cost": 0, "sessions": 0, "api_calls": 0 },
+    { "day": "2026-12-26", "input_tokens": 150000, "output_tokens": 40000, "cache_read_tokens": 300000, "reasoning_tokens": 1000, "estimated_cost": 1.5, "actual_cost": 0.6, "sessions": 4, "api_calls": 55 },
+    { "day": "2026-12-27", "input_tokens": 200000, "output_tokens": 60000, "cache_read_tokens": 400000, "reasoning_tokens": 1500, "estimated_cost": 2.4, "actual_cost": 1.8, "sessions": 5, "api_calls": 80 },
+    { "day": "2026-12-28", "input_tokens": 240000, "output_tokens": 70000, "cache_read_tokens": 500000, "reasoning_tokens": 1500, "estimated_cost": 4.6, "actual_cost": 1.8, "sessions": 6, "api_calls": 120 },
+    { "day": "2026-12-29", "input_tokens": 400000, "output_tokens": 123000, "cache_read_tokens": 550000, "reasoning_tokens": 0, "estimated_cost": 1.87, "actual_cost": 0, "sessions": 3, "api_calls": 87 }
+  ],
+  "by_model": [
+    { "model": "claude-sonnet-4.5", "input_tokens": 600000, "output_tokens": 150000, "estimated_cost": 6.1, "sessions": 9, "api_calls": 170 },
+    { "model": "gpt-5", "input_tokens": 300000, "output_tokens": 90000, "estimated_cost": 3.2, "sessions": 7, "api_calls": 100 },
+    { "model": "gemini-2.5-flash", "input_tokens": 150000, "output_tokens": 60000, "estimated_cost": 0.9, "sessions": 3, "api_calls": 60 },
+    { "model": "local-llama", "input_tokens": 80000, "output_tokens": 20000, "estimated_cost": 0, "sessions": 2, "api_calls": 20 },
+    { "model": "claude-haiku-4.5", "input_tokens": 70000, "output_tokens": 25000, "estimated_cost": 2.05, "sessions": 2, "api_calls": 62 }
+  ],
+  "by_task": [],
+  "period_days": 7,
+  "skills": {},
+  "tools": []
+}
