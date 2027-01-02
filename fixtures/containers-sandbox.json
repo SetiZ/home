@@ -1,0 +1,38 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": "9f3a1c0d2e11",
+      "names": ["/pi-sbx-home-9f3a1c"],
+      "image": "thegreataxios/pi-sandbox:latest",
+      "state": "running",
+      "status": "Up 2 hours",
+      "labels": {}
+    },
+    {
+      "id": "451b77aa0c22",
+      "names": ["/pi-sbx-sandbox-test-451b77"],
+      "image": "thegreataxios/pi-sandbox:latest",
+      "state": "running",
+      "status": "Up 9 seconds",
+      "labels": {}
+    },
+    {
+      "id": "aaaaaa019e33",
+      "names": ["/pi-sbx-old-aaaaaa"],
+      "image": "registry.local/pi-sandbox:dev",
+      "state": "exited",
+      "status": "Exited (0) 3 days ago",
+      "labels": {}
+    },
+    {
+      "id": "91a8164ab7f4",
+      "names": ["/pi-test-91a8164a"],
+      "image": "debian:13.4-slim",
+      "state": "running",
+      "status": "Up 2 seconds",
+      "labels": {}
+    }
+  ],
+  "pagination": { "totalPages": 1, "totalItems": 4, "currentPage": 1, "itemsPerPage": 200 }
+}

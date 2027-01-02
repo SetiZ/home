@@ -22,6 +22,12 @@ const nameOf = (item: Record<string, unknown>): string | null => {
   return firstString(item.name, item.Name) ?? (fromNames || null);
 };
 
+// Arcane's human status string, e.g. "Up 9 seconds". Empty when absent.
+export function containerStatus(raw: unknown): string {
+  const item = isRecord(raw) ? raw : {};
+  return firstString(item.status, item.Status) ?? "";
+}
+
 export function normalizeContainer(raw: unknown): Container {
   const item = isRecord(raw) ? raw : {};
   const labels = isRecord(item.labels) ? item.labels : isRecord(item.Labels) ? item.Labels : {};

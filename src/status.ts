@@ -3,6 +3,7 @@ import type { Config } from "./config.js";
 import { readHostStats } from "./host.js";
 import { fetchHermes } from "./hermes.js";
 import { checkJean } from "./jean.js";
+import { isNoise, toSandboxes } from "./sandbox.js";
 import type { Status } from "./types.js";
 import type { FetchLike } from "./util.js";
 
@@ -38,15 +39,15 @@ export function createStatusService(options: StatusServiceOptions) {
           }),
     ]);
 
-    const containers = arcane.containers ?? [];
-    const runningFromList = containers.filter((c) => c.state === "running").length;
+    const listed = (arcane.containers ?? []).map((item) => item.container);
+    const runningFromList = listed.filter((c) => c.state === "running").length;
     const counts = arcane.info
       ? { running: arcane.info.running, stopped: arcane.info.stopped, total: arcane.info.total }
       : arcane.containers
         ? {
             running: runningFromList,
-            stopped: containers.length - runningFromList,
-            total: containers.length,
+            stopped: listed.length - runningFromList,
+            total: listed.length,
           }
         : { running: null, stopped: null, total: null };
 
@@ -54,7 +55,8 @@ export function createStatusService(options: StatusServiceOptions) {
       ts: now(),
       host: { ncpu: arcane.info?.ncpu ?? null, ...readHostStats(config.hostRoot) },
       counts,
-      containers,
+      containers: listed.filter((c) => !isNoise(c.name)),
+      sandboxes: arcane.containers === null ? null : toSandboxes(arcane.containers),
       jean: { up: jean.up },
       hermes: hermes?.hermes ?? null,
       sources: {

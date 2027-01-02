@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { normalizeContainer } from "../src/containers.js";
+import { containerStatus, normalizeContainer } from "../src/containers.js";
 
 const fixture = JSON.parse(
   readFileSync(new URL("../fixtures/containers.json", import.meta.url), "utf8"),
@@ -36,6 +36,13 @@ test("accepts Docker-style capitalised keys", () => {
     }),
     { name: "redis", state: "running", image: "redis:7", project: "cache" },
   );
+});
+
+test("containerStatus reads status or Status and defaults to empty", () => {
+  assert.equal(containerStatus({ status: "Up 9 seconds" }), "Up 9 seconds");
+  assert.equal(containerStatus({ Status: "Exited (0) 2 days ago" }), "Exited (0) 2 days ago");
+  assert.equal(containerStatus({ name: "x" }), "");
+  assert.equal(containerStatus(null), "");
 });
 
 test("takes the name from names[] with the leading slash removed", () => {

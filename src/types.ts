@@ -62,6 +62,7 @@ export type Status = {
   };
   counts: { running: number | null; stopped: number | null; total: number | null };
   containers: Container[];
+  sandboxes: Sandbox[] | null;
   jean: { up: boolean };
   hermes: Hermes | null;
   sources: { arcane: boolean; jean: boolean; hermes: boolean };

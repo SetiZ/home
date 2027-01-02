@@ -1,12 +1,12 @@
-import { normalizeContainer } from "./containers.js";
-import type { Container } from "./types.js";
+import { containerStatus, normalizeContainer } from "./containers.js";
+import type { ListedContainer } from "./types.js";
 import { getJson, isRecord, type FetchLike } from "./util.js";
 
 export type ArcaneInfo = { ncpu: number; running: number; stopped: number; total: number };
 
 // null means that call failed or returned an unexpected body.
 export type ArcaneSnapshot = {
-  containers: Container[] | null;
+  containers: ListedContainer[] | null;
   info: ArcaneInfo | null;
 };
 
@@ -31,9 +31,9 @@ const parseInfo = (body: unknown): ArcaneInfo | null => {
   return { ncpu, running, stopped, total };
 };
 
-const parseContainers = (body: unknown): Container[] | null => {
+const parseContainers = (body: unknown): ListedContainer[] | null => {
   if (!isRecord(body) || !Array.isArray(body.data)) return null;
-  return body.data.map(normalizeContainer);
+  return body.data.map((raw) => ({ container: normalizeContainer(raw), status: containerStatus(raw) }));
 };
 
 export async function fetchArcane(options: ArcaneOptions): Promise<ArcaneSnapshot> {
