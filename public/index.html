@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#0b0f14" />
+    <meta name="theme-color" content="#05070c" />
     <meta name="color-scheme" content="dark light" />
     <title>rocinante</title>
     <link rel="manifest" href="/manifest.webmanifest" />
@@ -16,95 +16,112 @@
     <div class="app">
       <header class="top">
         <div class="brand">
-          <span id="dot" class="dot grey" aria-hidden="true"></span>
-          <h1>rocinante</h1>
+          <img class="logo" src="/icon-192.png" alt="" width="40" height="40" />
+          <div>
+            <h1>rocinante</h1>
+            <p class="sub">
+              <span id="dot" class="dot grey" aria-hidden="true"></span>
+              <span id="updated">loading…</span>
+            </p>
+          </div>
         </div>
-        <div class="meta">
-          <span id="updated">loading…</span>
-          <button id="refresh" class="btn-icon" type="button" aria-label="Refresh">&#x21bb;</button>
-        </div>
+        <button id="refresh" class="btn-icon" type="button" aria-label="Refresh">&#x21bb;</button>
       </header>
 
       <div id="stale" class="banner" role="status" hidden>offline — showing last known</div>
 
-      <section class="alerts" aria-label="Alerts">
-        <ul id="alerts"></ul>
-      </section>
+      <main class="grid">
+        <section class="alerts wide" aria-label="Alerts">
+          <ul id="alerts"></ul>
+        </section>
 
-      <section class="card" aria-labelledby="host-title">
-        <h2 id="host-title">Rocinante</h2>
-        <div class="row-kv">
-          <span class="label">Load (1m)</span>
-          <span id="load" class="value">—</span>
-        </div>
-        <div class="row-kv">
-          <span class="label">RAM free</span>
-          <span id="ram-label" class="value">—</span>
-        </div>
-        <div class="bar"><span id="ram-bar"></span></div>
-        <div class="row-kv">
-          <span class="label">Disk</span>
-          <span id="disk-label" class="value">—</span>
-        </div>
-        <div class="bar"><span id="disk-bar"></span></div>
-        <div class="row-kv">
-          <span class="label">Containers</span>
-          <span id="counts" class="value">—</span>
-        </div>
-      </section>
+        <section class="card" aria-labelledby="host-title">
+          <div class="card-head">
+            <h2 id="host-title">Rocinante</h2>
+          </div>
+          <div class="metric">
+            <div class="metric-row">
+              <span class="label">Load · 1 min</span>
+              <span id="load" class="big">—</span>
+            </div>
+          </div>
+          <div class="metric">
+            <div class="metric-row">
+              <span class="label">RAM free</span>
+              <span id="ram-label" class="value">—</span>
+            </div>
+            <div class="bar"><span id="ram-bar"></span></div>
+          </div>
+          <div class="metric">
+            <div class="metric-row">
+              <span class="label">Disk</span>
+              <span id="disk-label" class="value">—</span>
+            </div>
+            <div class="bar"><span id="disk-bar"></span></div>
+          </div>
+          <div class="metric">
+            <div class="metric-row">
+              <span class="label">Containers</span>
+              <span id="counts" class="value">—</span>
+            </div>
+          </div>
+        </section>
 
-      <section class="card" aria-labelledby="coding-title">
-        <h2 id="coding-title">Coding</h2>
-        <div class="coding">
-          <span class="label">Jean</span>
-          <span id="jean-pill" class="pill unknown">Unknown</span>
-        </div>
-        <a id="open-btn" class="btn" href="https://arcane.setiz.dev" target="_blank" rel="noopener">Open Arcane</a>
-      </section>
+        <section class="card" aria-labelledby="coding-title">
+          <div class="card-head">
+            <h2 id="coding-title">Coding</h2>
+          </div>
+          <div class="coding">
+            <span class="label">Jean</span>
+            <span id="jean-pill" class="pill">Unknown</span>
+          </div>
+          <a id="open-btn" class="btn" href="https://arcane.setiz.dev" target="_blank" rel="noopener">Open Arcane</a>
+        </section>
 
-      <section class="card" id="agents-card" aria-labelledby="agents-title">
-        <div class="card-head">
-          <h2 id="agents-title">Agents</h2>
-          <span id="hermes-pill" class="pill">—</span>
-        </div>
-        <p id="hermes-msg" class="bad" hidden></p>
-        <div id="hermes-body" hidden>
-          <p id="hermes-sessions" class="stat">—</p>
-          <p id="hermes-cron" class="stat">—</p>
-          <p id="hermes-pending" class="stat">—</p>
-          <ul id="hermes-recent" class="recent"></ul>
-        </div>
-        <a id="hermes-btn" class="btn" href="https://hermes.setiz.dev" target="_blank" rel="noopener">Open Hermes</a>
-      </section>
+        <section class="card" id="agents-card" aria-labelledby="agents-title">
+          <div class="card-head">
+            <h2 id="agents-title">Agents</h2>
+            <span id="hermes-pill" class="pill">—</span>
+          </div>
+          <p id="hermes-msg" class="bad" hidden></p>
+          <div id="hermes-body" hidden>
+            <p id="hermes-sessions" class="stat">—</p>
+            <p id="hermes-cron" class="stat">—</p>
+            <p id="hermes-pending" class="stat">—</p>
+            <ul id="hermes-recent" class="recent"></ul>
+          </div>
+          <a id="hermes-btn" class="btn" href="https://hermes.setiz.dev" target="_blank" rel="noopener">Open Hermes</a>
+        </section>
 
-      <section id="usage-card" class="card" aria-labelledby="usage-title" hidden>
-        <h2 id="usage-title">AI usage · 7 days</h2>
-        <p id="usage-cost" class="big">—</p>
-        <p id="usage-actual" class="muted" hidden></p>
-        <p id="usage-tokens" class="muted">—</p>
-        <p id="usage-note" class="muted" hidden>No usage recorded in 7 days.</p>
-        <p id="usage-today" class="muted" hidden></p>
-        <ul id="usage-models" class="recent"></ul>
-      </section>
+        <section id="usage-card" class="card" aria-labelledby="usage-title" hidden>
+          <h2 id="usage-title">AI usage · 7 days</h2>
+          <p id="usage-cost" class="big">—</p>
+          <p id="usage-actual" class="muted" hidden></p>
+          <p id="usage-tokens" class="muted">—</p>
+          <p id="usage-note" class="muted" hidden>No usage recorded in 7 days.</p>
+          <p id="usage-today" class="muted" hidden></p>
+          <ul id="usage-models" class="recent"></ul>
+        </section>
 
-      <section id="sandbox-card" class="card" aria-labelledby="sandbox-title" hidden>
-        <div class="card-head">
-          <h2 id="sandbox-title">Sandboxes</h2>
-          <span id="sandbox-pill" class="pill">0 running</span>
-        </div>
-        <ul id="sandbox-list" class="containers"></ul>
-      </section>
+        <section id="sandbox-card" class="card" aria-labelledby="sandbox-title" hidden>
+          <div class="card-head">
+            <h2 id="sandbox-title">Sandboxes</h2>
+            <span id="sandbox-pill" class="pill">0 running</span>
+          </div>
+          <ul id="sandbox-list" class="containers"></ul>
+        </section>
 
-      <section class="card" aria-labelledby="containers-title">
-        <h2 id="containers-title">Containers</h2>
-        <ul id="containers" class="containers"></ul>
-      </section>
+        <section class="card wide" aria-labelledby="containers-title">
+          <div class="card-head">
+            <h2 id="containers-title">Containers</h2>
+          </div>
+          <ul id="containers" class="containers"></ul>
+        </section>
+      </main>
 
       <footer class="footer">
         <a href="https://arcane.setiz.dev" target="_blank" rel="noopener">Arcane</a>
-        <span aria-hidden="true">·</span>
         <a href="https://jean.setiz.dev" target="_blank" rel="noopener">Jean</a>
-        <span aria-hidden="true">·</span>
         <a href="https://hermes.setiz.dev" target="_blank" rel="noopener">Hermes</a>
       </footer>
     </div>
