@@ -9,8 +9,8 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" href="/icon-192.png" />
-    <link rel="stylesheet" href="/style.css?v=3" />
-    <script type="module" src="/app.js" defer></script>
+    <link rel="stylesheet" href="/style.css?v=__ASSET_VERSION__" />
+    <script type="module" src="/app.js?v=__ASSET_VERSION__" defer></script>
   </head>
   <body>
     <div class="app">
@@ -81,15 +81,11 @@
           </div>
         </section>
 
-        <section class="card" aria-labelledby="coding-title">
+        <section class="card stack" aria-labelledby="coding-title">
           <div class="card-head">
             <h2 id="coding-title">Coding</h2>
-          </div>
-          <div class="coding">
-            <span class="label">Jean</span>
             <span id="jean-pill" class="pill">Unknown</span>
           </div>
-          <a id="open-btn" class="btn" href="https://arcane.setiz.dev" target="_blank" rel="noopener">Open Arcane</a>
 
           <section id="sandbox-card" class="sandbox" aria-labelledby="sandbox-title" hidden>
             <div class="card-head">
@@ -98,9 +94,11 @@
             </div>
             <ul id="sandbox-list" class="containers"></ul>
           </section>
+
+          <a id="open-btn" class="btn" href="https://arcane.setiz.dev" target="_blank" rel="noopener">Open Arcane</a>
         </section>
 
-        <section class="card" id="agents-card" aria-labelledby="agents-title">
+        <section class="card stack" id="agents-card" aria-labelledby="agents-title">
           <div class="card-head">
             <h2 id="agents-title">Agents</h2>
             <span id="hermes-pill" class="pill">—</span>

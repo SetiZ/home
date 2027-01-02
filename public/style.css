@@ -398,12 +398,13 @@ h2 {
   color: var(--bad);
 }
 
-.coding {
+.stack {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 44px;
-  margin-bottom: 14px;
+  flex-direction: column;
+}
+
+.stack > .btn {
+  margin-top: auto;
 }
 
 .btn {
@@ -597,6 +598,10 @@ h2 {
   margin-top: 0;
 }
 
+.usage-head .big {
+  font-size: 22px;
+}
+
 .models {
   grid-column: 1 / -1;
   display: flex;
@@ -656,6 +661,7 @@ h2 {
 
 .sandbox {
   margin-top: 18px;
+  margin-bottom: 14px;
   padding-top: 16px;
   border-top: 1px solid var(--border);
 }
