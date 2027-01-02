@@ -64,7 +64,7 @@ Read-only. The dashboard calls Hermes on the `proxy` network and shows:
 
 - **Agents**: Hermes up or down, active and recent sessions, cron jobs with failing count, and pending approvals.
 - **AI usage · 7 days**: estimated and actual cost, tokens, cached tokens, today's estimated cost, and the top 3 models by cost.
-- **Alerts**: Hermes unreachable or token rejected, cron failing (up to 3 names), and approvals waiting.
+- **Alerts**: Hermes unreachable or token rejected, and cron failing (up to 3 names). Pending approvals show in the Agents card, not in the alert bar.
 
 Field mapping for Hermes lives only in `src/hermes.ts`.
 Calls: `GET /api/status` (no auth) for `hermes.up`, then four bearer-authenticated calls for sessions, cron, pending approvals, and 7-day usage.

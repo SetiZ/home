@@ -9,7 +9,7 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="apple-touch-icon" href="/icon-192.png" />
-    <link rel="stylesheet" href="/style.css?v=2" />
+    <link rel="stylesheet" href="/style.css?v=3" />
     <script type="module" src="/app.js" defer></script>
   </head>
   <body>
@@ -33,6 +33,20 @@
       <main class="grid">
         <section class="alerts wide" aria-label="Alerts">
           <ul id="alerts"></ul>
+        </section>
+
+        <section id="usage-card" class="card wide usage" aria-labelledby="usage-title" hidden>
+          <div class="usage-head">
+            <h2 id="usage-title">AI usage · 7 days</h2>
+            <p id="usage-cost" class="big">—</p>
+            <p id="usage-actual" class="muted" hidden></p>
+          </div>
+          <div class="usage-stats">
+            <p id="usage-tokens" class="muted">—</p>
+            <p id="usage-today" class="muted" hidden></p>
+            <p id="usage-note" class="muted" hidden>No usage recorded in 7 days.</p>
+          </div>
+          <ul id="usage-models" class="models"></ul>
         </section>
 
         <section class="card" aria-labelledby="host-title">
@@ -76,6 +90,14 @@
             <span id="jean-pill" class="pill">Unknown</span>
           </div>
           <a id="open-btn" class="btn" href="https://arcane.setiz.dev" target="_blank" rel="noopener">Open Arcane</a>
+
+          <section id="sandbox-card" class="sandbox" aria-labelledby="sandbox-title" hidden>
+            <div class="card-head">
+              <h2 id="sandbox-title">Sandboxes</h2>
+              <span id="sandbox-pill" class="pill">0 running</span>
+            </div>
+            <ul id="sandbox-list" class="containers"></ul>
+          </section>
         </section>
 
         <section class="card" id="agents-card" aria-labelledby="agents-title">
@@ -91,24 +113,6 @@
             <ul id="hermes-recent" class="recent"></ul>
           </div>
           <a id="hermes-btn" class="btn" href="https://hermes.setiz.dev" target="_blank" rel="noopener">Open Hermes</a>
-        </section>
-
-        <section id="usage-card" class="card" aria-labelledby="usage-title" hidden>
-          <h2 id="usage-title">AI usage · 7 days</h2>
-          <p id="usage-cost" class="big">—</p>
-          <p id="usage-actual" class="muted" hidden></p>
-          <p id="usage-tokens" class="muted">—</p>
-          <p id="usage-note" class="muted" hidden>No usage recorded in 7 days.</p>
-          <p id="usage-today" class="muted" hidden></p>
-          <ul id="usage-models" class="recent"></ul>
-        </section>
-
-        <section id="sandbox-card" class="card" aria-labelledby="sandbox-title" hidden>
-          <div class="card-head">
-            <h2 id="sandbox-title">Sandboxes</h2>
-            <span id="sandbox-pill" class="pill">0 running</span>
-          </div>
-          <ul id="sandbox-list" class="containers"></ul>
         </section>
 
         <section class="card wide" aria-labelledby="containers-title">

@@ -85,7 +85,6 @@ const computeAlerts = (s) => {
       const names = h.cron.items.slice(0, Math.min(MAX_CRON_NAMES, h.cron.failing)).map((j) => j.name);
       alerts.push(`Cron failing: ${names.join(", ")}`);
     }
-    if (h.pending !== null && h.pending > 0) alerts.push(`${h.pending} approvals waiting`);
   }
 
   const sandboxes = s.sandboxes ?? [];
