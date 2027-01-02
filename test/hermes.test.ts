@@ -265,7 +265,12 @@ test("an unreachable Hermes gives up false and sources.hermes false without thro
 test("hung Hermes calls are cut off at the timeout and do not fail the request", async () => {
   const hang = (_url: string, init?: RequestInit): Promise<Response> =>
     new Promise((_resolve, reject) => {
-      init?.signal?.addEventListener("abort", () => reject(init.signal?.reason));
+      // AbortSignal.timeout() is unref'd, so keep the event loop alive until it fires.
+      const keepAlive = setTimeout(() => {}, 1000);
+      init?.signal?.addEventListener("abort", () => {
+        clearTimeout(keepAlive);
+        reject(init.signal?.reason);
+      });
     });
   const { fetchFn } = hermesOnly(hang);
   const started = Date.now();

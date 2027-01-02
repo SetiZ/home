@@ -135,7 +135,12 @@ test("unreachable Jean is unknown: up false and sources.jean false", async () =>
 test("a hanging upstream is cut off by the timeout", async () => {
   const hang: Responder = (_url, init) =>
     new Promise((_resolve, reject) => {
-      init?.signal?.addEventListener("abort", () => reject(init.signal?.reason));
+      // AbortSignal.timeout() is unref'd, so keep the event loop alive until it fires.
+      const keepAlive = setTimeout(() => {}, 1000);
+      init?.signal?.addEventListener("abort", () => {
+        clearTimeout(keepAlive);
+        reject(init.signal?.reason);
+      });
     });
   const { fetchFn } = recording(hang);
   const started = Date.now();
