@@ -5,6 +5,16 @@ export type Container = {
   project: string | null;
 };
 
+export type ListedContainer = { container: Container; status: string };
+
+export type Sandbox = {
+  name: string;
+  project: string;
+  state: string;
+  status: string;
+  image: string;
+};
+
 export type HermesSession = { title: string; last_active: number; is_active: boolean };
 
 export type HermesCronItem = {
