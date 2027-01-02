@@ -10,6 +10,7 @@ import { createStatusService } from "../src/status.js";
 const publicDir = mkdtempSync(join(tmpdir(), "home-public-"));
 writeFileSync(join(publicDir, "index.html"), "<!doctype html><title>home</title>");
 writeFileSync(join(publicDir, "app.js"), "console.log('app');");
+writeFileSync(join(publicDir, "style.css"), "body{}");
 
 const app = createApp({
   getStatus: async () => ({ ts: 1, sources: { arcane: false, jean: false } }),
@@ -46,6 +47,13 @@ test("whitelisted static files are served with their content type", async () => 
   const script = await app.request("/app.js");
   assert.equal(script.status, 200);
   assert.match(script.headers.get("content-type") ?? "", /^text\/javascript/);
+});
+
+test("static files must be revalidated, so stale CSS is not served from a cache", async () => {
+  for (const path of ["/", "/app.js", "/style.css"]) {
+    const res = await app.request(path);
+    assert.equal(res.headers.get("cache-control"), "no-cache", path);
+  }
 });
 
 test("files outside the whitelist are JSON 404", async () => {

@@ -38,7 +38,7 @@ export function createApp(options: AppOptions): Hono {
     app.get(path, async (c) => {
       try {
         const body = await readFile(join(options.publicDir, asset.file));
-        return c.body(body, 200, { "Content-Type": asset.type });
+        return c.body(body, 200, { "Content-Type": asset.type, "Cache-Control": "no-cache" });
       } catch {
         return notFound(c);
       }
