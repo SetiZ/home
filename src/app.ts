@@ -27,6 +27,8 @@ const notFound = (c: Context) => c.json({ error: "not_found" }, 404);
 
 export function createApp(options: AppOptions): Hono {
   const app = new Hono();
+  // Changes on every process start, so each deploy gets fresh asset URLs.
+  const assetVersion = Date.now().toString(36);
 
   app.use("/api/*", noStore);
   app.use("/healthz", noStore);
@@ -37,7 +39,10 @@ export function createApp(options: AppOptions): Hono {
   for (const [path, asset] of Object.entries(STATIC_FILES)) {
     app.get(path, async (c) => {
       try {
-        const body = await readFile(join(options.publicDir, asset.file));
+        const file = join(options.publicDir, asset.file);
+        const body = asset.file.endsWith(".html")
+          ? (await readFile(file, "utf8")).replaceAll("__ASSET_VERSION__", assetVersion)
+          : await readFile(file);
         return c.body(body, 200, { "Content-Type": asset.type, "Cache-Control": "no-cache" });
       } catch {
         return notFound(c);

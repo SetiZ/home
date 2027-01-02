@@ -8,7 +8,10 @@ import { loadConfig } from "../src/config.js";
 import { createStatusService } from "../src/status.js";
 
 const publicDir = mkdtempSync(join(tmpdir(), "home-public-"));
-writeFileSync(join(publicDir, "index.html"), "<!doctype html><title>home</title>");
+writeFileSync(
+  join(publicDir, "index.html"),
+  '<!doctype html><title>home</title><script src="/app.js?v=__ASSET_VERSION__"></script>',
+);
 writeFileSync(join(publicDir, "app.js"), "console.log('app');");
 writeFileSync(join(publicDir, "style.css"), "body{}");
 
@@ -54,6 +57,12 @@ test("static files must be revalidated, so stale CSS is not served from a cache"
     const res = await app.request(path);
     assert.equal(res.headers.get("cache-control"), "no-cache", path);
   }
+});
+
+test("index.html gets a per-start asset version in place of the placeholder", async () => {
+  const html = await (await app.request("/")).text();
+  assert.match(html, /\/app\.js\?v=[0-9a-z]+"/);
+  assert.equal(html.includes("__ASSET_VERSION__"), false);
 });
 
 test("files outside the whitelist are JSON 404", async () => {
