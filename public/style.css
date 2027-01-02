@@ -460,11 +460,6 @@ h2 {
   overflow-wrap: anywhere;
 }
 
-.alerts li.ok {
-  border-color: rgba(52, 211, 153, 0.35);
-  background: rgba(52, 211, 153, 0.12);
-  color: var(--ok);
-}
 
 /* Agents and usage */
 

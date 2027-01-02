@@ -309,10 +309,10 @@ const renderSandboxes = (s) => {
   $("sandbox-list").replaceChildren(...sorted.map(sandboxRow));
 };
 
-const renderAlerts = (messages, calm = false) => {
+const renderAlerts = (messages) => {
+  $("alert-strip").hidden = messages.length === 0;
   const items = messages.map((text) => {
     const item = document.createElement("li");
-    if (calm) item.className = "ok";
     item.textContent = text;
     return item;
   });
@@ -322,7 +322,7 @@ const renderAlerts = (messages, calm = false) => {
 const render = () => {
   $("stale").hidden = !failed;
   if (status === null) {
-    renderAlerts([failed ? "No data yet" : "Loading…"]);
+    renderAlerts([]);
     return;
   }
   renderHost(status);
@@ -331,8 +331,7 @@ const render = () => {
   renderUsage(status);
   renderSandboxes(status);
   renderContainers(status);
-  const alerts = computeAlerts(status);
-  renderAlerts(alerts.length > 0 ? alerts : ["Nothing needs you"], alerts.length === 0);
+  renderAlerts(computeAlerts(status));
 };
 
 const isStale = () => failed || status === null || Date.now() - fetchedAt > STALE_MS;
