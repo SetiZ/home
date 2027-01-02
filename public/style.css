@@ -291,6 +291,13 @@ h2 {
   font-size: 13px;
 }
 
+.containers .status {
+  flex: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
 .empty {
   color: var(--muted);
   font-size: 14px;

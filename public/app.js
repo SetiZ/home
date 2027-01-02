@@ -48,6 +48,21 @@ const relativeAgo = (ms) => {
   return `${Math.floor(hours / 24)}d ago`;
 };
 
+const LONG_UP = /^Up (\d+)\s+(hour|day)/i;
+
+// "Up 2 hours" and anything in days count as long-running. "Up 1 hour" does not.
+const isLongUp = (status) => {
+  const match = LONG_UP.exec(status);
+  if (!match) return false;
+  return match[2].toLowerCase() === "day" || Number(match[1]) >= 2;
+};
+
+const shortImage = (image) => {
+  const noDigest = image.split("@")[0];
+  const colon = noDigest.lastIndexOf(":");
+  return colon > noDigest.lastIndexOf("/") ? noDigest.slice(0, colon) : noDigest;
+};
+
 const computeAlerts = (s) => {
   const alerts = [];
   if (!s.jean.up) alerts.push("Jean is down");
@@ -72,6 +87,14 @@ const computeAlerts = (s) => {
     }
     if (h.pending !== null && h.pending > 0) alerts.push(`${h.pending} approvals waiting`);
   }
+
+  const sandboxes = s.sandboxes ?? [];
+  const exitedSandboxes = sandboxes.filter((sb) => sb.state !== "running").map((sb) => sb.project);
+  if (exitedSandboxes.length > 0) {
+    alerts.push(`Sandbox exited: ${exitedSandboxes.slice(0, MAX_EXITED_NAMES).join(", ")}`);
+  }
+  const longSandboxes = sandboxes.filter((sb) => isLongUp(sb.status)).map((sb) => sb.project);
+  if (longSandboxes.length > 0) alerts.push(`Sandbox up long: ${longSandboxes.join(", ")}`);
   return alerts;
 };
 
@@ -242,6 +265,51 @@ const renderUsage = (s) => {
   $("usage-models").replaceChildren(...u.by_model.map(modelRow));
 };
 
+const sandboxRow = (sb) => {
+  const link = document.createElement("a");
+  link.href = URLS.arcane;
+  link.target = "_blank";
+  link.rel = "noopener";
+
+  const dot = document.createElement("span");
+  dot.className = `dot ${sb.state === "running" ? "ok" : "bad"}`;
+  dot.setAttribute("aria-hidden", "true");
+
+  const text = document.createElement("span");
+  text.className = "text";
+  const name = document.createElement("span");
+  name.className = "name";
+  name.textContent = sb.project;
+  const image = document.createElement("span");
+  image.className = "image";
+  image.textContent = shortImage(sb.image);
+  text.append(name, image);
+
+  const status = document.createElement("span");
+  status.className = "status";
+  status.textContent = sb.status;
+
+  link.append(dot, text, status);
+  const item = document.createElement("li");
+  item.append(link);
+  return item;
+};
+
+const renderSandboxes = (s) => {
+  const sandboxes = s.sandboxes;
+  $("sandbox-card").hidden = sandboxes === null || sandboxes.length === 0;
+  if (sandboxes === null || sandboxes.length === 0) return;
+
+  const running = sandboxes.filter((sb) => sb.state === "running").length;
+  const pill = $("sandbox-pill");
+  pill.className = running > 0 ? "pill up" : "pill";
+  pill.textContent = `${running} running`;
+
+  const rank = (sb) => (sb.state === "running" ? 0 : 1);
+  const sorted = [...sandboxes].sort((a, b) => rank(a) - rank(b) || a.project.localeCompare(b.project));
+  $("sandbox-list").replaceChildren(...sorted.map(sandboxRow));
+};
+
 const renderAlerts = (messages, calm = false) => {
   const items = messages.map((text) => {
     const item = document.createElement("li");
@@ -262,6 +330,7 @@ const render = () => {
   renderCoding(status);
   renderAgents(status);
   renderUsage(status);
+  renderSandboxes(status);
   renderContainers(status);
   const alerts = computeAlerts(status);
   renderAlerts(alerts.length > 0 ? alerts : ["Nothing needs you"], alerts.length === 0);

@@ -17,7 +17,15 @@
     { "name": "nextcloud", "state": "running", "image": "nextcloud:30-apache", "project": "files" },
     { "name": "backup-restic", "state": "exited", "image": "restic/restic:0.17.3", "project": "infra" },
     { "name": "homepage", "state": "running", "image": "ghcr.io/gethomepage/homepage:v0.9.13", "project": null },
-    { "name": "jean", "state": "running", "image": "ghcr.io/jean/jean:latest", "project": "dev" }
+    { "name": "jean", "state": "running", "image": "ghcr.io/jean/jean:latest", "project": "dev" },
+    { "name": "pi-sbx-home-9f3a1c", "state": "running", "image": "thegreataxios/pi-sandbox:latest", "project": null },
+    { "name": "pi-sbx-sandbox-test-451b77", "state": "running", "image": "thegreataxios/pi-sandbox:latest", "project": null },
+    { "name": "pi-sbx-old-aaaaaa", "state": "exited", "image": "registry.local/pi-sandbox:dev", "project": null }
+  ],
+  "sandboxes": [
+    { "name": "pi-sbx-home-9f3a1c", "project": "home", "state": "running", "status": "Up 2 hours", "image": "thegreataxios/pi-sandbox:latest" },
+    { "name": "pi-sbx-sandbox-test-451b77", "project": "sandbox-test", "state": "running", "status": "Up 9 seconds", "image": "thegreataxios/pi-sandbox:latest" },
+    { "name": "pi-sbx-old-aaaaaa", "project": "old", "state": "exited", "status": "Exited (0) 3 days ago", "image": "registry.local/pi-sandbox:dev" }
   ],
   "jean": { "up": true },
   "hermes": {
