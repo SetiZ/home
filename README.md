@@ -71,6 +71,15 @@ Calls: `GET /api/status` (no auth) for `hermes.up`, then four bearer-authenticat
 Each call has a 2.5 s timeout. A `401` or `403` gives `sources.hermes: false` with the lists set to `null`.
 "Today" uses the container's local date. Set `TZ` if you need a different day boundary.
 
+## v3: Pi sandboxes
+
+The **Sandboxes** card lists `pi-sbx-*` containers from the existing Arcane container list. It has no new upstream calls and no new env vars.
+The card is hidden when there are none. Running sandboxes sort first. Tapping a row opens Arcane.
+
+- `sandboxes` in `/api/status`: `name`, `project` (parsed from the name), `state`, `status` (Arcane's status text), and `image`. It is `null` when Arcane is unavailable.
+- `containers` no longer lists `pi-test-*` containers. Other containers and their fields are unchanged. `counts` still come from Arcane's numbers.
+- Alerts: `Sandbox exited: <project>` for any sandbox not running, and `Sandbox up long: <project>` for "Up N hours" with N ≥ 2, or any "Up N days".
+
 ## Notes
 
 - Arcane container list items are mapped by `normalizeContainer` in `src/containers.ts`. The real item
